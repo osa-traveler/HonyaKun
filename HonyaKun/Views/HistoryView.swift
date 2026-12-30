@@ -55,6 +55,7 @@ struct ReviewView: View {
     @State private var exports: [URL] = []
     @State private var confirmsDelete = false
     @State private var isRenaming = false
+    @State private var isExportingAudio = false
     @State private var newTitle = ""
 
     var body: some View {
@@ -100,6 +101,11 @@ struct ReviewView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
+                    Button("Export audio", systemImage: "waveform") {
+                        player.stop()
+                        isExportingAudio = true
+                    }
+                    .disabled(session.audioParts.isEmpty)
                     Button("Rename", systemImage: "pencil") {
                         newTitle = session.title
                         isRenaming = true
@@ -107,6 +113,9 @@ struct ReviewView: View {
                     Button("Delete", systemImage: "trash", role: .destructive) { confirmsDelete = true }
                 }
             }
+        }
+        .sheet(isPresented: $isExportingAudio) {
+            AudioExportView(session: session, folder: model.store.folder(for: session.id))
         }
         .alert("Rename", isPresented: $isRenaming) {
             TextField("Title", text: $newTitle)
@@ -164,6 +173,7 @@ struct ReviewView: View {
             .accessibilityLabel("Play from \(timeText(segment.startMs))")
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 10) {
+                    Text(verbatim: session.clockText(segment.startMs)).monospacedDigit().foregroundStyle(Theme.muted)
                     Text(verbatim: "\(segment.mode.number) \(segment.mode.title)").foregroundStyle(segment.mode.color)
                     if session.isBookmarked(segment) {
                         Label("Bookmark", systemImage: "bookmark.fill").foregroundStyle(Theme.speak)

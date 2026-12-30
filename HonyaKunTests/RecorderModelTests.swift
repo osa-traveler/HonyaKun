@@ -329,7 +329,8 @@ struct StorageTests {
 
     @Test func markdownHasTimesTranslationsAndBookmarks() {
         let text = SessionExport.markdown(sample)
-        #expect(text.contains("**00:05**"))
+        // 1_800_000_000 is 17:00:00 in Tokyo.
+        #expect(text.contains("**17:00:05** (00:05)"))
         #expect(text.contains("★"))
         #expect(text.contains("> あと"))
     }

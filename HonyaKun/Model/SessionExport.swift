@@ -9,7 +9,7 @@ enum SessionExport {
         for segment in session.segments {
             lines.append("")
             let mark = session.isBookmarked(segment) ? " ★" : ""
-            lines.append("**\(timeText(segment.startMs))** \(segment.mode.title)\(mark)")
+            lines.append("**\(session.clockText(segment.startMs, seconds: true))** (\(timeText(segment.startMs))) \(segment.mode.title)\(mark)")
             lines.append("")
             lines.append(segment.original)
             if let translation = segment.translation {
@@ -20,10 +20,15 @@ enum SessionExport {
         return lines.joined(separator: "\n") + "\n"
     }
 
+    static func temporaryFolder(for id: UUID) throws -> URL {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "Export-\(id.uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
     /// Writes both formats to a temporary folder for the share sheet.
     static func write(_ session: Session) throws -> [URL] {
-        let folder = FileManager.default.temporaryDirectory.appending(path: "Export-\(session.id.uuidString)")
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = try temporaryFolder(for: session.id)
         let markdownURL = folder.appending(path: "HonyaKun.md")
         let jsonURL = folder.appending(path: "HonyaKun.json")
         try Data(markdown(session).utf8).write(to: markdownURL, options: [.atomic, .completeFileProtection])

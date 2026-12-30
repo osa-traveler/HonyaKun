@@ -15,7 +15,7 @@ A voice recorder for iPhone with built-in translation.
 | ③ Say in English | Turns your Japanese into large English text to show someone |
 | ④ Japanese memo | Saves your own thoughts in Japanese; never translated or sent |
 
-You can also add bookmarks, search past recordings, and export Markdown and JSON. Summaries and audio export are not implemented yet. The app's interface is available in English, Japanese, and Simplified Chinese.
+You can also add bookmarks, search past recordings, and export Markdown, JSON, and audio. Summaries are not implemented yet. The app's interface is available in English, Japanese, and Simplified Chinese.
 
 ## Build
 

@@ -513,6 +513,22 @@
         }
       }
     },
+    "Export audio": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声を書き出す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出音频"
+          }
+        }
+      }
+    },
     "Filter": {
       "localizations": {
         "ja": {
@@ -593,6 +609,22 @@
         }
       }
     },
+    "Include Japanese memos (④)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本語メモ（④）を含める"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含日语备忘（④）"
+          }
+        }
+      }
+    },
     "Input": {
       "localizations": {
         "ja": {
@@ -637,6 +669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "保留音频"
+          }
+        }
+      }
+    },
+    "Length": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長さ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时长"
           }
         }
       }
@@ -1009,6 +1057,22 @@
         }
       }
     },
+    "Pauses and memos you leave out become silence, so the times still match the text. Everything else is included, even nearby conversations.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時停止と、含めないメモの部分は無音になるので、文字の記録と時刻がずれません。それ以外は、周りの会話もすべて含まれます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停和未包含的备忘部分会变为静音，因此时间仍与文字一致。其余声音都会包含在内，包括周围的谈话。"
+          }
+        }
+      }
+    },
     "Pick a mode to start": {
       "localizations": {
         "ja": {
@@ -1101,6 +1165,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "以字幕形式播放虚构的演讲，不使用麦克风。"
+          }
+        }
+      }
+    },
+    "Preparing audio…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声を準備しています…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备音频…"
           }
         }
       }
@@ -1457,6 +1537,22 @@
         }
       }
     },
+    "Share audio": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声を共有"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享音频"
+          }
+        }
+      }
+    },
     "Show": {
       "localizations": {
         "ja": {
@@ -1569,6 +1665,22 @@
         }
       }
     },
+    "Storage is low. Audio may stop being saved during a long recording.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空き容量が少なくなっています。長く録音すると、途中で音声を保存できなくなることがあります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储空间不足。长时间录音时，音频可能会中途停止保存。"
+          }
+        }
+      }
+    },
     "Taking a Japanese memo": {
       "localizations": {
         "ja": {
@@ -1629,6 +1741,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "API 密钥未被接受。"
+          }
+        }
+      }
+    },
+    "The battery is low. Connect a charger before a long recording.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電池が少なくなっています。長く録音するときは、充電しながら使ってください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电池电量低。长时间录音时请连接充电器。"
           }
         }
       }
@@ -1789,6 +1917,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "翻译不完整。"
+          }
+        }
+      }
+    },
+    "There is no audio to export.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出せる音声がありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可导出的音频。"
           }
         }
       }

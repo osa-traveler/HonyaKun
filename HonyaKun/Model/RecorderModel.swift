@@ -46,6 +46,7 @@ final class RecorderModel {
     @ObservationIgnored private var workerID = 0
     @ObservationIgnored private var reviewTask: Task<Void, Never>?
     @ObservationIgnored private var pausedByInterruption = false
+    @ObservationIgnored private var riskTask: Task<Void, Never>?
 
     init(store: SessionStore, settings: TranslationSettings, route: AudioRoute = AudioRoute(),
          output: any SpeechOutput = Speaker(), canReadAloud: (() -> Bool)? = nil,
@@ -72,7 +73,9 @@ final class RecorderModel {
         isStarting = true
         defer { isStarting = false }
         let demo = settings.usesDemoInput
-        let session = Session(title: title, startedAt: .now, keepsAudio: keepsAudio && !demo, allowsSending: allowsSending)
+        var session = Session(title: title, startedAt: .now, keepsAudio: keepsAudio && !demo, allowsSending: allowsSending)
+        session.device = .current
+        session.modeChanges = []
         let source: any SpeechSource = if let makeSource { makeSource() } else if demo { DemoSource() } else { MicrophoneSource() }
         resetState()
         self.session = session
@@ -84,6 +87,7 @@ final class RecorderModel {
                                    audioFolder: session.keepsAudio ? store.folder(for: session.id) : nil,
                                    clock: clock) { [weak self] in self?.handle($0) }
             save()
+            watchForRisks()
         } catch {
             store.delete(session.id)
             if makeSource == nil { route.deactivate() }
@@ -116,7 +120,24 @@ final class RecorderModel {
         return id
     }
 
+    /// Checks once a minute and reports each problem once.
+    private func watchForRisks() {
+        riskTask = Task {
+            var reported = Set(RecordingRisk.current(keepsAudio: session?.keepsAudio ?? false))
+            while true {
+                do { try await Task.sleep(for: .seconds(60)) } catch { return }
+                guard let session else { return }
+                for risk in RecordingRisk.current(keepsAudio: session.keepsAudio) where reported.insert(risk).inserted {
+                    notice = risk.message
+                    haptic += 1
+                }
+            }
+        }
+    }
+
     private func resetState() {
+        riskTask?.cancel()
+        riskTask = nil
         clock = SessionClock()
         timeline = ModeTimeline()
         mode = nil
@@ -166,6 +187,7 @@ final class RecorderModel {
         partial = ""
         notice = nil
         timeline.append(ms: clock.ms, mode: new)
+        session?.modeChanges?.append(ModeChange(ms: clock.ms, mode: new))
         haptic += 1
         if new == .hearJapanese || new == .sayEnglish, let problem = translationProblem { notice = problem }
     }

@@ -7,6 +7,8 @@ struct StartView: View {
     @State private var allowsSending = false
     @State private var readiness = SpeechModels.Readiness.checking
     @State private var downloadError: String?
+    @State private var risks: [RecordingRisk] = []
+    @Environment(\.scenePhase) private var scenePhase
 
     private var settings: TranslationSettings { model.settings }
 
@@ -32,6 +34,7 @@ struct StartView: View {
                 .overlay(alignment: .top) { Divider() }
                 .overlay(alignment: .bottom) { Divider() }
                 if let notice = model.notice { NoticeText(notice) }
+                ForEach(risks, id: \.self) { NoticeText($0.message) }
                 Text("Pick a mode to start").font(.subheadline.weight(.semibold))
                 ModeGrid { mode in
                     ModeButton(mode: mode) {
@@ -55,10 +58,17 @@ struct StartView: View {
                 NavigationLink(value: RootView.Destination.settings) { Label("Settings", systemImage: "gearshape") }
             }
         }
+        .onChange(of: scenePhase, initial: true) { checkRisks() }
+        .onChange(of: keepsAudio) { checkRisks() }
         .task(id: settings.usesDemoInput) {
+            checkRisks()
             model.route.refresh()
             readiness = await SpeechModels.readiness()
         }
+    }
+
+    private func checkRisks() {
+        risks = RecordingRisk.current(keepsAudio: keepsAudio && !settings.usesDemoInput)
     }
 
     private var toggles: some View {

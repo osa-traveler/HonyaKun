@@ -75,6 +75,11 @@ struct SendRecord: Codable, Sendable, Equatable {
     var succeeded: Bool
 }
 
+struct ModeChange: Codable, Sendable, Equatable {
+    var ms: Int
+    var mode: Mode
+}
+
 struct Session: Codable, Identifiable, Sendable, Equatable {
     var id = UUID()
     var title: String
@@ -89,6 +94,37 @@ struct Session: Codable, Identifiable, Sendable, Equatable {
     var audioParts: [AudioPart] = []
     var events: [TimelineEvent] = []
     var sends: [SendRecord] = []
+    // Optional because recordings made by version 0.1.0 do not have them.
+    var device: RecordingDevice?
+    var modeChanges: [ModeChange]?
+
+    /// The time on the clock where the recording was made.
+    func clockText(_ ms: Int, seconds: Bool = false) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        let parts = calendar.dateComponents([.hour, .minute, .second], from: startedAt.addingTimeInterval(Double(ms) / 1000))
+        let text = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
+        return seconds ? text + String(format: ":%02d", parts.second ?? 0) : text
+    }
+
+    /// When ④ was selected. Older recordings are estimated widely, so no memo is left in by mistake.
+    var memoRanges: [Range<Int>] {
+        let end = max(durationMs, audioParts.map(\.endMs).max() ?? 0)
+        if let modeChanges {
+            return modeChanges.indices.compactMap { index in
+                guard modeChanges[index].mode == .japaneseMemo else { return nil }
+                let start = modeChanges[index].ms
+                let stop = index + 1 < modeChanges.count ? modeChanges[index + 1].ms : end
+                return start..<max(start, stop)
+            }
+        }
+        return segments.indices.compactMap { index in
+            guard segments[index].mode == .japaneseMemo else { return nil }
+            let start = segments[..<index].last { $0.mode != .japaneseMemo }?.endMs ?? 0
+            let stop = segments[(index + 1)...].first { $0.mode != .japaneseMemo }?.startMs ?? end
+            return start..<max(start, stop)
+        }
+    }
 
     /// Inserts by start time, because a recognizer's tail can arrive after a newer passage.
     mutating func insert(_ segment: Segment) {

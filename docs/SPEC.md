@@ -46,7 +46,8 @@ A session starts when the user picks the first mode. Before that, the user can s
 - Changing modes does not split a session. The start is stored in UTC with the local time zone, and each passage stores start and end times in milliseconds from a monotonic clock. Pauses, interruptions, and route changes are stored as events.
 - Audio is saved in short files so that finished parts survive a crash.
 - Interim captions update in place, and each passage is saved once when final. Translation responses are matched by passage ID and revision, so a late response is never shown or read in the wrong place.
-- History can be searched by title and text. Tapping a passage plays the audio from that point. Sessions can be exported as timestamped Markdown and JSON. Audio export is a separate action.
+- History can be searched by title and text. Tapping a passage plays the audio from that point. Sessions can be exported as timestamped Markdown and JSON. Exports show the local clock time as well as the elapsed time. Audio export is a separate action that leaves out ④ by default; left-out parts and pauses become silence so that times still match.
+- The app warns about low storage or battery before and during a recording.
 
 ## 4. Translation
 
