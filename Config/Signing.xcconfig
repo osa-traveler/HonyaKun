@@ -1,0 +1,4 @@
+// Put your own signing settings in Config/Local.xcconfig, which Git ignores:
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   PRODUCT_BUNDLE_IDENTIFIER is set in project.yml.
+#include? "Local.xcconfig"

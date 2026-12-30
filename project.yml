@@ -1,0 +1,58 @@
+name: HonyaKun
+options:
+  bundleIdPrefix: io.github.osa-traveler
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  HonyaKun:
+    type: application
+    platform: iOS
+    sources: [HonyaKun]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.osa-traveler.HonyaKun
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    info:
+      path: HonyaKun/Info.plist
+      properties:
+        CFBundleDisplayName: HonyaKun
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ja, zh-Hans]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: HonyaKun uses the microphone to transcribe speech and, if you choose, to keep a recording.
+        NSSpeechRecognitionUsageDescription: HonyaKun recognizes speech on this iPhone to create captions.
+  HonyaKunTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [HonyaKunTests]
+    dependencies: [{target: HonyaKun}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES}}
+  HonyaKunUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [HonyaKunUITests]
+    dependencies: [{target: HonyaKun}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES}}
+schemes:
+  HonyaKun:
+    build:
+      targets: {HonyaKun: all}
+    test:
+      targets: [HonyaKunTests, HonyaKunUITests]

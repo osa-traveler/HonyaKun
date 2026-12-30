@@ -1,0 +1,50 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HonyaKun uses the microphone to transcribe speech and, if you choose, to keep a recording."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発話の文字起こしと、選んだ場合の録音の保存に、マイクを使います。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HonyaKun 使用麦克风转写语音，并在你选择时保存录音。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HonyaKun recognizes speech on this iPhone to create captions."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字幕を作るために、このiPhoneの中で音声を認識します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HonyaKun 在此 iPhone 上识别语音以生成字幕。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

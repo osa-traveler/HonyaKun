@@ -33,3 +33,4 @@ docs/concepts_private/
 
 # Local signing settings
 Config/Local.xcconfig
+HonyaKun/Info.plist
