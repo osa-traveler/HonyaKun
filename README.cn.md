@@ -4,7 +4,7 @@
 
 一款内置翻译功能的 iPhone 录音应用。
 
-> **状态：规划中。** 规格说明书正在准备，目前还没有可以构建的应用。
+> **状态：规划中。** 规格说明书已完成，目前还没有可以构建的应用。
 
 本文档译自 [README.md](README.md)（英文）。如有出入，以英文版为准。
 
@@ -12,7 +12,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| [docs/](docs/README.cn.md) | 规格说明书和设计文档 |
+| [docs/SPEC.cn.md](docs/SPEC.cn.md) | 规格说明书 |
 | [CLAUDE.md](CLAUDE.md) | 开发规则，包括语言规则（英文） |
 
 ## 参与开发
@@ -43,6 +43,7 @@ rm -rf build DerivedData .build
 
 | 项目 | 丢失后 |
 |---|---|
+| `docs/concepts_private/`（已被 git 忽略） | 原始的非公开规划笔记无法恢复；公开版规格说明书仍保留在 GitHub 上 |
 | 未提交的更改、未推送的提交、`git stash` 中的内容 | 无法恢复；更换 Mac 之前请先推送 |
 
 **仓库之外：** `~/.claude/projects/` 下本项目的 Claude Code 笔记。每台 Mac 各自独立，没有它们也可以继续开发。

@@ -4,13 +4,13 @@
 
 A voice recorder for iPhone with built-in translation.
 
-> **Status: planning.** The specification is being prepared, and there is no app to build yet.
+> **Status: planning.** The specification is ready, and there is no app to build yet.
 
 ## Documentation
 
 | File | Contents |
 |---|---|
-| [docs/](docs/README.md) | Specification and design documents |
+| [docs/SPEC.md](docs/SPEC.md) | Product specification |
 | [CLAUDE.md](CLAUDE.md) | Development rules, including the language policy |
 
 ## Contributing
@@ -41,6 +41,7 @@ rm -rf build DerivedData .build
 
 | Item | If lost |
 |---|---|
+| `docs/concepts_private/` (ignored by Git) | The original private planning notes cannot be recovered; the public specification remains on GitHub |
 | Uncommitted changes, unpushed commits, and `git stash` entries | Cannot be recovered; push them before moving to another Mac |
 
 **Outside the repository:** Claude Code's notes for this project, under `~/.claude/projects/`. They are specific to each Mac, and development can continue without them.

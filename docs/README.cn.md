@@ -2,4 +2,6 @@
 
 [English](README.md) | [日本語](README.jp.md) | **简体中文**
 
-此处存放 HonyaKun 的规格说明书和设计文档。规格说明书尚未添加。
+| 文件 | 内容 |
+|---|---|
+| [SPEC.cn.md](SPEC.cn.md) | 规格说明书、开发阶段和真机测试清单 |

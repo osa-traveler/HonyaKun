@@ -20,6 +20,7 @@ HonyaKun is a voice recorder for iPhone with built-in translation. This reposito
 
 ## Public repository
 
+- `docs/concepts_private/` holds private planning notes and is ignored by Git. Never commit it or quote its non-public details in public files.
 - Never commit API keys, tokens, signing files, personal information, private host names, or home directory paths.
 - Never commit real voice recordings or transcripts of real people. Use synthetic or clearly licensed samples for tests.
 
