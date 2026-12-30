@@ -52,3 +52,7 @@ rm -rf build DerivedData .build
 ```sh
 git clone https://github.com/osa-traveler/HonyaKun.git
 ```
+
+## ライセンス
+
+[MIT](LICENSE)
