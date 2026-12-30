@@ -4,7 +4,7 @@
 
 A voice recorder for iPhone with built-in translation.
 
-> **Status: early prototype.** All main screens work with a built-in demo talk. Microphone recording, on-device speech recognition, headset output, and the Claude and OpenAI connections are implemented but have not been tested on a real iPhone or with the real services.
+> **Status: early prototype.** Basic operation has been confirmed on an iPhone, and all main screens also work with a built-in demo talk. The [device test checklist](docs/SPEC.md#7-device-test-checklist) has not been completed yet.
 
 ## What it does
 
